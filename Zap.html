@@ -44,16 +44,16 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 /* GAME */
 #game{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:18px;padding:14px clamp(12px,2vw,26px);border-bottom:1px solid var(--line);flex-shrink:0}
+header{display:flex;align-items:center;gap:10px clamp(8px,1.2vw,16px);flex-wrap:wrap;padding:12px clamp(10px,1.6vw,22px);border-bottom:1px solid var(--line);flex-shrink:0}
 .mark{font-size:30px;font-weight:900;letter-spacing:-.04em}
 .mark span{color:var(--zap)}
-.turnbar{flex:1;display:flex;align-items:center;gap:14px;min-width:0}
-.turnpill{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:9px 22px 9px 12px;min-width:0}
+.turnbar{flex:1 1 220px;display:flex;align-items:center;gap:12px;min-width:0}
+.turnpill{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:9px 22px 9px 12px;flex:0 0 auto;max-width:46vw}
 .dot{width:26px;height:26px;border-radius:9px;flex-shrink:0}
 .turnpill b{font-size:clamp(17px,2.4vw,25px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tool{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:800;transition:.15s}
+.tool{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px clamp(10px,1.1vw,16px);font-size:clamp(12px,1vw,14px);font-weight:800;white-space:nowrap;transition:.15s}
 .tool:hover{border-color:var(--dim)}
-main{flex:1;display:flex;gap:clamp(10px,1.6vw,22px);padding:clamp(10px,1.6vw,22px);min-height:0}
+main{flex:1;display:flex;gap:clamp(8px,1.4vw,20px);padding:clamp(8px,1.4vw,20px);min-height:0;min-width:0}
 
 #board{width:clamp(220px,21vw,300px);display:flex;flex-direction:column;gap:9px;overflow:auto;flex-shrink:0}
 .team{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-left-width:8px;border-radius:16px;padding:13px 15px;transition:.2s}
@@ -74,17 +74,16 @@ main{flex:1;display:flex;gap:clamp(10px,1.6vw,22px);padding:clamp(10px,1.6vw,22p
 .swaparc{position:fixed;z-index:63;pointer-events:none;width:22px;height:22px;border-radius:50%;
   background:var(--swap);box-shadow:0 0 20px var(--swap)}
 
-#grid{flex:1;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr);gap:clamp(6px,1vw,14px);min-height:0}
+#grid{flex:1;min-width:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr);gap:clamp(6px,1vw,14px);min-height:0}
 .pk{position:relative;border-radius:clamp(12px,1.6vw,22px);background:var(--pocket);border:2px solid var(--line);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   font-size:clamp(22px,3.4vw,46px);font-weight:900;letter-spacing:-.03em;color:var(--text);transition:.18s;overflow:hidden}
 .pk::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.07),transparent 55%)}
-.pk .bolt{position:absolute;left:4%;top:2%;width:92%;height:92%;object-fit:contain;z-index:1;
+.pk .bolt{position:absolute;left:7%;top:1%;width:86%;height:70%;object-fit:contain;z-index:1;
   filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
-.pk .num{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);z-index:2;
-  background:rgba(8,5,14,.86);border:2px solid rgba(255,224,61,.8);border-radius:999px;
-  padding:1px clamp(8px,1.1vw,16px);font-size:clamp(15px,2.2vw,30px);line-height:1.25;
-  text-shadow:0 2px 6px #000;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.pk .num{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:2;
+  font-size:clamp(16px,2.4vw,32px);line-height:1.1;color:var(--zap);
+  text-shadow:0 2px 8px #000,0 0 18px rgba(255,224,61,.35);letter-spacing:.01em}
 .pk:not(.done):hover{transform:translateY(-4px) scale(1.03);border-color:var(--zap);box-shadow:0 14px 34px rgba(0,0,0,.6)}
 .pk.done{cursor:default;color:#10111a;border-color:transparent}
 .pk.done .num,.pk.done .bolt{display:none}
@@ -173,7 +172,7 @@ canvas#fx{position:fixed;inset:0;z-index:65;pointer-events:none}
     <div class="mark">Z<span>A</span>P!</div>
     <div class="turnbar">
       <div class="turnpill"><span class="dot" id="tDot"></span><b id="tName">Team 1</b></div>
-      <span id="prompt" style="color:var(--dim);font-weight:800;font-size:clamp(12px,1.6vw,16px);letter-spacing:.1em;text-transform:uppercase"></span>
+      <span id="prompt" style="color:var(--dim);font-weight:800;font-size:clamp(11px,1.3vw,15px);letter-spacing:.09em;text-transform:uppercase;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
     </div>
     <button class="tool shuf" id="bShuffle">Shuffle</button>
     <button class="tool" id="bSkip">Pass</button>
