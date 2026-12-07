@@ -94,27 +94,30 @@ main{flex:1;display:flex;gap:clamp(8px,1.4vw,20px);padding:clamp(8px,1.4vw,20px)
 .pk.locked:hover{transform:none;border-color:var(--line);box-shadow:none}
 
 /* REVEAL */
-#reveal{position:fixed;inset:0;z-index:60;background:rgba(5,3,10,.93);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .3s}
+#reveal{position:fixed;inset:0;z-index:60;background:rgba(5,3,10,.93);display:flex;align-items:center;justify-content:center;padding:min(24px,2vh) 20px;opacity:0;transition:opacity .3s}
 #reveal.lit{opacity:1}
-.card{width:min(660px,100%);background:var(--surface);border:3px solid var(--line);border-radius:34px;padding:clamp(24px,4.4vw,46px);text-align:center;will-change:transform}
+.card{width:min(660px,100%);max-height:94vh;overflow:auto;background:var(--surface);border:3px solid var(--line);border-radius:clamp(20px,3vh,34px);padding:min(clamp(20px,4.4vw,44px),3.4vh) clamp(20px,4.4vw,44px);text-align:center;will-change:transform}
 .card.rise{transition:transform .46s cubic-bezier(.17,.84,.3,1.02)}
-.card .art{margin:0 auto 18px;display:flex;align-items:center;justify-content:center}
-.card .art img{width:min(430px,100%);height:auto;display:block;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
-.card .art svg{width:clamp(130px,22vw,190px);height:clamp(130px,22vw,190px);display:block}
-.card h2{font-size:clamp(40px,7.6vw,82px);font-weight:900;letter-spacing:-.045em;line-height:.9}
-.card p{margin-top:14px;font-size:clamp(15px,2.4vw,21px);font-weight:700;color:var(--dim);line-height:1.4}
-.judge{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
-.judge button{border-radius:20px;padding:22px 14px;font-size:clamp(20px,3vw,27px);font-weight:900;transition:.14s;line-height:1.1}
-.judge button small{display:block;font-size:clamp(12px,1.7vw,15px);font-weight:800;opacity:.75;margin-top:6px;letter-spacing:.04em}
+.card .art{margin:0 auto min(18px,1.8vh);display:flex;align-items:center;justify-content:center}
+.card .art img{width:min(430px,100%);height:auto;max-height:34vh;object-fit:contain;display:block;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.card .art svg{width:min(clamp(130px,22vw,190px),26vh);height:min(clamp(130px,22vw,190px),26vh);display:block}
+.card h2{font-size:min(clamp(36px,7.6vw,82px),12vh);font-weight:900;letter-spacing:-.045em;line-height:.9}
+.card p{margin-top:min(14px,1.4vh);font-size:min(clamp(14px,2.4vw,21px),2.9vh);font-weight:700;color:var(--dim);line-height:1.35}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:min(14px,1.6vh);margin-top:min(28px,2.6vh)}
+.judge button{border-radius:18px;padding:min(22px,2.4vh) 14px;font-size:min(clamp(18px,3vw,27px),3.6vh);font-weight:900;transition:.14s;line-height:1.1}
+.judge button small{display:block;font-size:min(clamp(11px,1.7vw,15px),2vh);font-weight:800;opacity:.75;margin-top:5px;letter-spacing:.04em}
 .judge .yes{background:var(--pts);color:#04231c}
 .judge .no{background:var(--swap);color:#fff}
 .judge button:hover{transform:translateY(-3px)}
-.pickteam{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:24px}
-.pickteam button{background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:16px 10px;font-size:16px;font-weight:800;transition:.15s}
+.pickteam{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:min(10px,1.2vh);margin-top:min(24px,2.2vh)}
+.pickteam button{background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:min(16px,1.8vh) 10px;font-size:min(16px,2.3vh);font-weight:800;transition:.15s}
 .pickteam button:hover{border-color:var(--swap);transform:translateY(-2px)}
-.pickteam .keep4{grid-column:1/-1;background:var(--pts);border-color:var(--pts);color:#04231c;font-size:19px}
+.pickteam .keep4{grid-column:1/-1;background:var(--pts);border-color:var(--pts);color:#04231c;font-size:min(19px,2.6vh)}
 .pickteam .keep4 small{display:block;font-size:13px;font-weight:800;opacity:.75;margin-top:4px}
 .pickteam .keep4:hover{border-color:#0fae85}
+.card.choosing .art img{max-height:16vh}
+.card.choosing .art{margin-bottom:min(10px,1vh)}
+.card.choosing h2{font-size:min(clamp(28px,5vw,54px),8vh)}
 
 /* WIN */
 #win{position:fixed;inset:0;z-index:70;background:rgba(5,3,10,.96);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;overflow:auto}
@@ -511,6 +514,7 @@ function judge(card,idx,info,right){
 function askSwap(idx,info){
   var r=document.getElementById('reveal');
   var c=r.querySelector('.card');
+  c.classList.add('choosing');
   c.querySelector('.judge').outerHTML='<div class="pickteam" id="pickteam"></div>';
   c.querySelector('p').textContent='Trade totals with one of these teams, or take the 4 points and keep what you have.';
   var pt=document.getElementById('pickteam');
